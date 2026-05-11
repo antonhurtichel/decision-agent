@@ -1,0 +1,22 @@
+{
+  "_comment": "oil_L1 solution. P(Q): high=0.35, med=0.45, low=0.20.",
+  "meu": 721.0,
+  "meu_tolerance": 1.0,
+  "check_type": "strict",
+  "required_policies": [
+    {"node": "T", "parents_include": {}, "optimal": "not_do"},
+    {"node": "B", "parents_include": {"T": "not_do"}, "optimal": "buy"},
+    {"node": "B", "parents_include": {"R": "pass"}, "optimal": "buy"},
+    {"node": "B", "parents_include": {"R": "fail"}, "optimal": "not_buy"}
+  ],
+  "_derivation": {
+    "EU_not_do_buy": 721.0,
+    "EU_not_do_not_buy": 350.0,
+    "P_R_pass": 0.6775,
+    "P_R_fail": 0.3225,
+    "EU_do_buy_given_pass": 876.57,
+    "EU_do_not_buy_given_fail": 320.0,
+    "EU_do": 696.95,
+    "optimal_T": "not_do"
+  }
+}

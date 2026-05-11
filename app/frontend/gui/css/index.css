@@ -1,0 +1,92 @@
+/* ── Reset & Root ── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #212121;
+  --bg-secondary: #171717;
+  --bg-tertiary: #2f2f2f;
+  --text-primary: #ececec;
+  --text-secondary: #9b9b9b;
+  --border-color: #3f3f3f;
+  --accent-color: #10a37f;
+  --accent-hover: #1a7f64;
+  --accent-dim: #0b4a38;
+  --chance-color: #8b5cf6;
+  --decision-color: #ef4444;
+  --utility-color: #3b82f6;
+  --error-bg: #2a1515;
+  --error-border: #6b2828;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Söhne', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── App layout ── */
+.app-container { display: flex; height: 100vh; overflow: hidden; }
+
+/* Prevent selection during resize */
+body.resizing { user-select: none; -webkit-user-select: none; cursor: col-resize; }
+body.resizing iframe, body.resizing #cy { pointer-events: none; }
+/* Disable width transition during manual drag so the panel follows the cursor 1:1 */
+body.resizing .side-panel { transition: none !important; }
+
+/* ── Resizer ── */
+.resizer {
+  width: 4px; background: var(--border-color);
+  cursor: col-resize; flex-shrink: 0;
+  transition: background .2s;
+  z-index: 10;
+}
+.resizer:hover, .resizer.active { background: var(--accent-color); }
+
+/* ================================================================
+   COLLAPSIBLE SIDE PANELS
+   ================================================================ */
+.side-panel {
+  display: flex; flex-direction: column;
+  background: var(--bg-secondary);
+  overflow: hidden;
+  transition: width .25s ease, min-width .25s ease, opacity .2s ease;
+}
+.side-panel.collapsed {
+  width: 0 !important; min-width: 0 !important;
+  opacity: 0; pointer-events: none;
+}
+.side-panel.collapsed + .resizer,
+.resizer:has(+ .side-panel.collapsed) {
+  width: 0; opacity: 0; pointer-events: none;
+}
+/* Fallback for browsers without :has — hide via JS class */
+.resizer.hidden { width: 0; opacity: 0; pointer-events: none; }
+
+/* Show-panel buttons (inside graph panel) */
+.show-panel-btn {
+  position: absolute; top: 16px;
+  width: 34px; height: 34px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-tertiary); color: var(--text-primary);
+  cursor: pointer; border-radius: 6px;
+  display: none; align-items: center; justify-content: center;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0,0,0,.3);
+  transition: background .15s, border-color .15s;
+}
+.show-panel-btn:hover { background: var(--bg-secondary); border-color: var(--accent-color); }
+.show-panel-btn.visible { display: flex; }
+.show-panel-btn.left  { left: 16px; }
+.show-panel-btn.right { right: 16px; }
+.show-panel-btn svg { width: 16px; height: 16px; }

@@ -1,0 +1,122 @@
+/* ================================================================
+   NUMERICAL / CPD PANEL (right)
+   ================================================================ */
+.cpd-panel {
+  width: 520px; min-width: 280px; max-width: 800px;
+}
+.cpd-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-shrink: 0;
+}
+.cpd-header h2 { font-size: 15px; font-weight: 600; }
+.cpd-content { flex: 1; overflow-y: auto; padding: 14px; }
+.cpd-placeholder {
+  display: flex; align-items: center; justify-content: center;
+  height: 100%; text-align: center;
+  color: var(--text-secondary); font-size: 13px; padding: 20px;
+}
+
+/* Node cards */
+.node-card {
+  background: var(--bg-tertiary); border: 1px solid var(--border-color);
+  border-radius: 8px; margin-bottom: 10px; overflow: hidden;
+  animation: fadeIn .2s ease-out;
+}
+.node-card-header {
+  padding: 10px 14px; display: flex; align-items: center; gap: 10px;
+}
+.node-type-badge {
+  padding: 2px 8px; border-radius: 4px;
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .5px;
+}
+.node-type-badge.chance   { background: rgba(139,92,246,.2);  color: var(--chance-color); }
+.node-type-badge.decision { background: rgba(239,68,68,.2);   color: var(--decision-color); }
+.node-type-badge.utility  { background: rgba(59,130,246,.2);  color: var(--utility-color); }
+
+.node-card-title { flex: 1; font-size: 14px; font-weight: 500; }
+.node-card-body { padding: 0 14px 14px; }
+
+.section-label {
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .5px;
+  color: var(--text-secondary); margin-bottom: 6px;
+}
+
+/* State chips */
+.states-list { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.state-tag {
+  padding: 3px 10px; background: var(--bg-secondary);
+  border-radius: 4px; font-size: 12px;
+  color: var(--text-secondary); border: 1px solid transparent;
+  transition: all .15s;
+}
+
+/* CPD table */
+.cpd-table-container { overflow-x: auto; margin-top: 8px; }
+.cpd-table {
+  width: 100%; border-collapse: collapse; font-size: 12px;
+}
+.cpd-table th, .cpd-table td {
+  padding: 7px 10px; text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+.cpd-table th {
+  background: var(--bg-secondary);
+  color: var(--text-secondary); font-weight: 500;
+}
+.cpd-table td { color: var(--text-primary); }
+.cpd-table tr:last-child td { border-bottom: none; }
+.cpd-table tr:hover td { background: rgba(16,163,127,.04); }
+
+.cpd-table .condition { font-family: monospace; color: var(--text-secondary); }
+.cpd-table .probability { font-family: monospace; color: var(--accent-color); }
+.cpd-table .probability.highlight { color: var(--accent-color); font-weight: 600; }
+
+/* Utility values */
+.utility-value { font-family: monospace; }
+.utility-value.positive { color: var(--accent-color); font-weight: 600; }
+.utility-value.negative { color: var(--decision-color); font-weight: 600; }
+
+/* Results panel at bottom */
+.results-panel {
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-tertiary); padding: 14px;
+  flex-shrink: 0;
+}
+.results-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px;
+}
+.results-header h3 { font-size: 13px; font-weight: 600; }
+.calculate-btn {
+  padding: 6px 14px; background: var(--accent-color);
+  color: white; border: none; border-radius: 6px;
+  font-size: 12px; font-weight: 500; cursor: pointer;
+  transition: background .2s;
+}
+.calculate-btn:hover { background: var(--accent-hover); }
+.calculate-btn:disabled { background: var(--bg-secondary); color: var(--text-secondary); cursor: not-allowed; }
+
+.result-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 12px; background: var(--bg-secondary);
+  border-radius: 6px; margin-bottom: 6px;
+}
+.result-label { font-size: 12px; color: var(--text-secondary); }
+.result-value {
+  font-size: 14px; font-weight: 600; font-family: monospace;
+}
+.result-value.positive { color: var(--accent-color); }
+.result-value.negative { color: var(--decision-color); }
+
+.policy-item {
+  display: flex; justify-content: space-between;
+  padding: 4px 0; border-bottom: 1px solid var(--border-color);
+  font-size: 12px;
+}
+.policy-item:last-child { border-bottom: none; }
+.policy-node { color: var(--text-secondary); }
+.policy-action { color: var(--decision-color); font-weight: 500; font-family: monospace; }

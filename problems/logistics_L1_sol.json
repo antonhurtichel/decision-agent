@@ -1,0 +1,26 @@
+{
+  "_comment": "logistics_L1 solution. MEU and policy computed analytically from the problem parameters.",
+  "meu": 92.045,
+  "meu_tolerance": 0.5,
+  "check_type": "strict",
+  "required_policies": [
+    {"node": "T", "parents_include": {}, "optimal": "test"},
+    {"node": "I", "parents_include": {"R": "b"}, "optimal": "conventional"},
+    {"node": "I", "parents_include": {"R": "g"}, "optimal": "conventional"},
+    {"node": "I", "parents_include": {"R": "e"}, "optimal": "advanced"},
+    {"node": "I", "parents_include": {"T": "no_test"}, "optimal": "advanced"}
+  ],
+  "_derivation": {
+    "EU_nothing": 0,
+    "EU_no_test_advanced": 105.0,
+    "EU_no_test_conventional": 55.5,
+    "EU_no_test": 85.0,
+    "P_R_b": 0.10,
+    "P_R_g": 0.29,
+    "P_R_e": 0.61,
+    "EU_conventional_given_test": 45.5,
+    "EU_advanced_given_R_e": 121.803,
+    "EU_test": 92.045,
+    "optimal_T": "test"
+  }
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Influence Diagram Studio</title>
+<script src="https://unpkg.com/marked@12.0.0/marked.min.js"></script>
+<script src="https://unpkg.com/cytoscape@3.28.1/dist/cytoscape.min.js"></script>
+<script src="https://unpkg.com/dagre@0.8.5/dist/dagre.min.js"></script>
+<script src="https://unpkg.com/cytoscape-dagre@2.5.0/cytoscape-dagre.js"></script>
+<link rel="stylesheet" href="css/index.css">
+<link rel="stylesheet" href="css/chat.css">
+<link rel="stylesheet" href="css/visual.css">
+<link rel="stylesheet" href="css/numerical.css">
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- Chat panel (left) -->
+  <div class="chat-panel side-panel" id="chatPanel">
+    <div class="chat-header">
+      <h2>Chat</h2>
+      <div class="header-actions">
+        <button class="btn-header" onclick="Chat.clearHistory()">Clear</button>
+        <button class="btn-header" onclick="resetAll()">Reset graph</button>
+        <button class="btn-header" onclick="togglePanel('left')" title="Hide chat">✕</button>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="messages">
+      <div class="message system-msg">
+        <div class="message-content">Describe the influence diagram you want to build.</div>
+      </div>
+    </div>
+
+    <div class="chat-input-container">
+      <div class="chat-input-wrapper">
+        <textarea id="chatInput" placeholder="E.g.: create a decision node Invest with states yes and no…" rows="1"></textarea>
+        <button class="send-button" id="sendBtn" onclick="Chat.send()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="resizer" id="resizerLeft"></div>
+
+  <!-- Graph panel (center) -->
+  <div class="graph-container" id="graphContainer">
+    <div id="cy"></div>
+
+    <!-- Show-panel buttons (visible when panel is hidden) -->
+    <button class="show-panel-btn left" id="showLeftBtn" onclick="togglePanel('left')" title="Show chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <button class="show-panel-btn right" id="showRightBtn" onclick="togglePanel('right')" title="Show data panel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+
+    <div class="zoom-controls">
+      <button onclick="Visual.zoomIn()" title="Zoom in">+</button>
+      <button onclick="Visual.zoomOut()" title="Zoom out">−</button>
+      <button onclick="Visual.fit()" title="Fit">⊡</button>
+    </div>
+
+    <div class="graph-empty-state" id="graphEmpty">
+      <h3>Empty graph</h3>
+      <p>Use the chat to create nodes and arcs.</p>
+    </div>
+  </div>
+
+  <div class="resizer" id="resizerRight"></div>
+
+  <!-- Numerical / CPD panel (right) -->
+  <div class="cpd-panel side-panel" id="cpdPanel">
+    <div class="cpd-header">
+      <h2>Model data</h2>
+      <button class="btn-header" onclick="togglePanel('right')" title="Hide panel">✕</button>
+    </div>
+    <div class="cpd-content" id="cpdContent">
+      <div class="cpd-placeholder">No nodes in the graph yet.</div>
+    </div>
+    <div class="results-panel" id="resultsPanel" style="display:none">
+      <div class="results-header">
+        <h3>Inference results</h3>
+        <button class="calculate-btn" id="calcBtn" onclick="Numerical.computeMEU()">Compute MEU</button>
+      </div>
+      <div id="resultsContent"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/chat.js"></script>
+<script src="js/visual.js"></script>
+<script src="js/numerical.js"></script>
+<script>
+const API      = 'http://localhost:8000';  // MCP server: graph operations
+const CHAT_API = 'http://localhost:8001';  // Backend: LLM + SSE
+
+/* ── Panel toggle ─────────────────────────────────────────── */
+const chatPanel    = document.getElementById('chatPanel');
+const cpdPanel     = document.getElementById('cpdPanel');
+const resizerLeft  = document.getElementById('resizerLeft');
+const resizerRight = document.getElementById('resizerRight');
+const showLeftBtn  = document.getElementById('showLeftBtn');
+const showRightBtn = document.getElementById('showRightBtn');
+
+function togglePanel(side) {
+  if (side === 'left') {
+    const hidden = chatPanel.classList.toggle('collapsed');
+    resizerLeft.classList.toggle('hidden', hidden);
+    showLeftBtn.classList.toggle('visible', hidden);
+  } else {
+    const hidden = cpdPanel.classList.toggle('collapsed');
+    resizerRight.classList.toggle('hidden', hidden);
+    showRightBtn.classList.toggle('visible', hidden);
+  }
+  // Wait for the CSS transition to finish, then resize + refit
+  setTimeout(() => { Visual.resize(); Visual.fit(); }, 280);
+}
+
+/* ── Resizable panels (no text selection, no overlap) ─────── */
+function initResizer(resizerId, panelEl, side) {
+  const resizer = document.getElementById(resizerId);
+
+  resizer.addEventListener('mousedown', e => {
+    e.preventDefault();
+    const startX = e.clientX;
+    const startW = panelEl.getBoundingClientRect().width;
+
+    resizer.classList.add('active');
+    document.body.classList.add('resizing');
+
+    const onMove = ev => {
+      ev.preventDefault();
+      const dx = side === 'left' ? ev.clientX - startX : startX - ev.clientX;
+      const w = Math.max(300, Math.min(startW + dx, 800));
+      panelEl.style.width = w + 'px';
+      Visual.resize();
+    };
+
+    const onUp = () => {
+      resizer.classList.remove('active');
+      document.body.classList.remove('resizing');
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      Visual.resize();
+      Visual.fit();
+    };
+
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onUp);
+  });
+}
+initResizer('resizerLeft',  chatPanel, 'left');
+initResizer('resizerRight', cpdPanel,  'right');
+
+/* ── Global helpers ──────────────────────────────────────── */
+async function refreshAll() {
+  try {
+    const res = await fetch(`${API}/graph`);
+    const graph = await res.json();
+    Visual.render(graph);
+    Numerical.render(graph);
+  } catch (_) {}
+}
+
+async function resetAll() {
+  await fetch(`${API}/graph`, { method: 'DELETE' });
+  await Chat.clearHistory();
+  Visual.render(null);
+  Numerical.render(null);
+}
+
+refreshAll();
+</script>
+</body>
+</html>

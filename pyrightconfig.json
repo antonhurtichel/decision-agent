@@ -1,0 +1,9 @@
+{
+  "executionEnvironments": [
+    {
+      "root": "mcp_server",
+      "venvPath": "mcp_server",
+      "venv": ".venv"
+    }
+  ]
+}

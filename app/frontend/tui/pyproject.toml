@@ -1,0 +1,13 @@
+[project]
+name = "frontend-tui"
+version = "0.1.0"
+description = "Terminal chat client: thin HTTP/SSE client for the backend on port 8001."
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.28.1",
+    "prompt-toolkit>=3.0.52",
+    "python-dotenv>=1.2.2",
+]
+
+[tool.uv]
+package = false

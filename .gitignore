@@ -1,0 +1,166 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+data/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Log files
+*.log
+*.log.[0-9]*
+logs/
+
+# Environments
+.env
+.env.local
+.env.*.local
+.venv
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE settings
+.idea/
+*.idea
+../.idea/
+.vscode/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+*.temp_test_run_data.json
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+TEST*.xml
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# mypy
+.mypy_cache/
+
+# Project specific
+sonar_results.json
+.cursor/
+
+# Translations
+*.mo
+*.pot
+
+# Django
+instance/
+local_settings.py
+
+# Flask
+.webassets-cache
+
+# Scrapy
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# celery beat schedule file
+celerybeat-schedule
+
+# SageMath parsed files
+*.sage.py
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# Maven
+target/
+
+# Package files
+*.jar
+
+# Compiled Java class files
+*.class
+
+# Node artifact files
+node_modules/
+
+# TypeScript compiled output
+frontend_gui/js/*.js
+frontend_gui/js/*.js.map
+
+# Media files
+*.mp4
+*.tiff
+*.avi
+*.flv
+*.mov
+*.wmv
+
+# Applications
+*.app
+*.exe
+*.war
+
+# MLFlow
+mlruns/
+cache.db
+
+# Results
+**/data_api_auto_skills/eval/results/
+*.jsonl

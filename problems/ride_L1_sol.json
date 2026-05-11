@@ -1,0 +1,16 @@
+{
+  "_comment": "ride_L1 solution. Retention offer hurts because it retains too many bad customers (15%→90% stay rate).",
+  "meu": 54.75,
+  "meu_tolerance": 0.5,
+  "check_type": "strict",
+  "required_policies": [
+    {"node": "O", "parents_include": {}, "optimal": "no_offer"}
+  ],
+  "_derivation": {
+    "EU_make_offer": 0.0,
+    "EU_no_offer": 54.75,
+    "optimal_O": "no_offer",
+    "EU_make_offer_breakdown": "0.9×0.85×100 + 0.1×0.90×(-850) = 76.5 - 76.5 = 0",
+    "EU_no_offer_breakdown": "0.9×0.75×100 + 0.1×0.15×(-850) = 67.5 - 12.75 = 54.75"
+  }
+}

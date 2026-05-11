@@ -1,0 +1,61 @@
+# ty configuration
+#
+# STRATEGY: Strict rules for new code, baseline for existing errors.
+# - New code: MUST comply with all rules below
+# - Old code: Existing errors are allowed via .typecheck-baseline.json
+#
+# Documentation: https://docs.astral.sh/ty/configuration/
+
+[environment]
+python = "mcp_server/.venv/bin/python"
+python-version = "3.12"
+
+[src]
+include = [
+    "mcp_server",
+]
+exclude = [
+    "**/__pycache__/**",
+    "tests/**",
+    "docs/**",
+    "scripts/**",
+    "examples/**",
+    "build/**",
+    "dist/**",
+    ".mypy_cache/**",
+    ".pytest_cache/**",
+]
+
+respect-ignore-files = true
+
+[terminal]
+output-format = "full"
+error-on-warning = false
+
+[rules]
+# Core safety - undefined names and wrong assignments
+unresolved-reference = "error"
+invalid-assignment = "error"
+
+# Callable safety
+call-non-callable = "error"
+
+# Return type safety
+invalid-return-type = "error"
+
+# Function argument safety
+missing-argument = "error"
+unknown-argument = "error"
+invalid-argument-type = "warn"  # pyagrum has no stubs; false positives on MEU return type
+
+# Iteration safety - downgraded because pyagrum has no stubs (.nodes(), .arcs())
+not-iterable = "warn"
+
+# Optional: enable for stricter checking
+# possibly-unresolved-reference = "warn"
+# deprecated = "warn"
+# redundant-cast = "warn"
+
+[analysis]
+# Disable support for `type: ignore` comments
+respect-type-ignore-comments = true

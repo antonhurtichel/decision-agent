@@ -1,0 +1,6 @@
+{
+  "_comment": "logistics_L2 is mathematically identical to logistics_L1 but with natural language instead of explicit node names. Only MEU is checked; variable names chosen by the LLM may differ.",
+  "meu": 92.045,
+  "meu_tolerance": 0.5,
+  "check_type": "meu_only"
+}
